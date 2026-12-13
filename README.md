@@ -58,17 +58,17 @@ remain visible while a decision is needed. Save results appear beneath Manage
 Profiles. First opening Save or Delete completes layout before scrolling, so the
 panel does not jump upward; already-visible controls preserve the scroll offset.
 
-## Install the draft branch
+## Install the personal branch
 
 Requires Omarchy with Lua-based Hyprland, Quickshell, `hyprctl`, Python 3, Bash,
 `jq`, `luac`, `timeout`, and the desktop user's systemd manager. Brightness support
 comes from Omarchy's existing backend. Run as the desktop user.
 
-The draft changes are on the fork branch, not yet on upstream's default branch.
+The `kirk-alton` branch includes the display enhancements from [the original feature branch](https://github.com/KirkAlton-Class7/better.displays/tree/feature/brightness-and-safe-monitor-settings) and a [repository knowledge base](rikb/README.md).
 For a new installation with no existing plugin directory:
 
 ```bash
-git clone --branch feature/brightness-and-safe-monitor-settings \
+git clone --branch kirk-alton \
   https://github.com/KirkAlton-Class7/better.displays.git \
   ~/.config/omarchy/plugins/better.displays
 cd ~/.config/omarchy/plugins/better.displays
@@ -80,7 +80,7 @@ omarchy restart shell
 
 Keep the plugin as a real directory/independent clone, not a directory symlink.
 For an existing installation from this branch, review local changes, then use
-`git pull --ff-only origin feature/brightness-and-safe-monitor-settings` in the
+`git pull --ff-only origin kirk-alton` in the
 installed clone. Validate and restart the shell if it retains cached QML. This
 restarts the bar/widget, not the Hyprland session. The first-party Display widget
 can remain installed alongside Better Displays.

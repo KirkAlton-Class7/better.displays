@@ -70,11 +70,11 @@ omarchy plugin validate "$PWD"
 /usr/lib/qt6/bin/qmlformat Panel.qml >/dev/null
 ```
 
-Install from the fork's feature branch after backing up the old installed plugin
+Install from the fork's `kirk-alton` branch after backing up the old installed plugin
 outside the plugin search directory. Clone with:
 
 ```bash
-git clone --branch feature/brightness-and-safe-monitor-settings \
+git clone --branch kirk-alton \
   https://github.com/KirkAlton-Class7/better.displays.git \
   ~/.config/omarchy/plugins/better.displays
 ```
