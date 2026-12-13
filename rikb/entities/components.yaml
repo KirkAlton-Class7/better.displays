@@ -1,0 +1,30 @@
+---
+components:
+  - id: COMP-001
+    type: documentation
+    name: Project README
+    repo_relative_path: README.md
+    evidence:
+      - EVID-002
+    file_id: FILE-001
+  - id: COMP-002
+    type: source
+    name: Python source file
+    repo_relative_path: tests/test-display-names.py
+    evidence:
+      - EVID-003
+    file_id: FILE-002
+  - id: COMP-003
+    type: subproject_docs
+    name: Subproject README
+    repo_relative_path: badges/README.md
+    evidence:
+      - EVID-004
+    file_id: FILE-003
+  - id: COMP-004
+    type: subproject_docs
+    name: Subproject README
+    repo_relative_path: badges/assets/logos/README.md
+    evidence:
+      - EVID-005
+    file_id: FILE-004

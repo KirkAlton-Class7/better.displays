@@ -1,0 +1,23 @@
+---
+id: REPO-001
+type: repository
+name: better.displays
+purpose: The first-pass source inventory establishes source collection.
+repository_type:
+  - source collection
+languages_by_file_extension:
+  Markdown: 16
+  Python: 9
+  JavaScript: 1
+source_commit: fe6a443a5828d59a15a1131e92953e5eb137f226
+confidence: High for source presence
+evidence:
+  - EVID-001
+  - EVID-002
+  - EVID-003
+  - EVID-004
+  - EVID-005
+unverified:
+  - Runtime configuration
+  - Deployed services
+  - Operational maturity

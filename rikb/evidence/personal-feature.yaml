@@ -1,0 +1,45 @@
+---
+schema: better-displays-feature-baseline.v1
+feature: feature/brightness-and-safe-monitor-settings
+source_revision: 99e5038f3f60255bf13e6643f19750d79c9b0665
+fork_main: ed4dfd9d1215b1a29a31b44844a8554646e1e987
+feature_commits: 19
+upstream: 0xMax-Sec/better.displays
+widget_manifest:
+  repo_relative_path: manifest.json
+  entry_point: Panel.qml
+  version: 1.3.4
+behaviors:
+- repo_relative_path: Panel.qml
+  summary: Hosts selected-display brightness, name management, profile previews, and
+    transient notifications.
+  sha256: c1a6c010573aa616b23a8c19316699aa026e1f210f1b3111b2acc1b36baa7c12
+- repo_relative_path: bin/display-profiles.py
+  summary: Plans hardware-matched profile changes, starts a user-systemd revert timer
+    before applying changes, and verifies runtime results.
+  sha256: 1387df7275f882c5e8662086fcb7d7af74da94fd455176ed952b1d02c8eacf74
+- repo_relative_path: bin/display-names.py
+  summary: Persists labels against monitor hardware identity.
+  sha256: 019a1434aea89f52c89638b28f241421fccbe763ea7ba52fdec7347b2d56b8fc
+- repo_relative_path: bin/monitor-settings.py
+  summary: Edits supported monitor declarations and checks the running compositor.
+  sha256: 17619172cc8dac696caadccdf6ba49bf4cdde4160ffed29fba5613b365c7daac
+- repo_relative_path: bin/restore-defaults.py
+  summary: Builds a reset plan, validates Lua and backs up affected files.
+  sha256: 0ecba51c4e467cb50051b7e529590deb27b290ec4115d7a029e88dedbc5a3f69
+- repo_relative_path: docs/display-profiles.md
+  summary: Documents review, preview, timed restore and recovery.
+  sha256: c065ad3316a2722fba5e99a0ff0929144f91c3f2397cffc6f651f467a7f58956
+- repo_relative_path: docs/brightness-and-monitor-safety.md
+  summary: Documents brightness controls, runtime checks and fallback behavior.
+  sha256: 7510351a08e0880048c844313aba5ed9854927de5ae92d7a2d4500cf3183d218
+verification:
+  python_tests_passed:
+    tests/test-display-names.py: 6
+    tests/test-display-profiles.py: 21
+    tests/test-monitor-settings.py: 12
+    tests/test-restore-defaults.py: 5
+    tests/test-terminal-settings.py: 3
+  command_environment: Isolated local tests with GNU grep and GNU sed.
+  hardware_and_qt: Qt Quick runner, a live Omarchy session and monitor hardware were
+    unavailable.
